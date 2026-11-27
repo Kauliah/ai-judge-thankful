@@ -36,9 +36,13 @@ for (const ch of ENTRY_TEXT) {
   if (code === 0x7f) {
     fail("entry contains a control character U+007F");
   }
+  if (code === 0x2028 || code === 0x2029) {
+    fail(`entry contains a line separator U+${code.toString(16)}`);
+  }
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const rawOutDir = process.env.MAKEFUN_OUTPUT_DIR;
+const outDir = rawOutDir !== undefined && rawOutDir.trim() !== "" ? rawOutDir.trim() : "/output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, ENTRY_TEXT, "utf8");
